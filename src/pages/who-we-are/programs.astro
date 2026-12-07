@@ -1,0 +1,228 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+
+const principles = [
+  { label: "No Sign-Ups", body: "Support without the paperwork — every partner school's kids are covered, no enrollment required." },
+  { label: "School-Led", body: "We partner with schools that know their students' needs best." },
+  { label: "Kid-Friendly Food", body: "Ready-to-eat, shelf-stable, brand-name foods kids actually enjoy." },
+];
+
+const programs = [
+  {
+    tag: "Program 1",
+    accent: "red",
+    name: "Snack Program",
+    summary: "Monthly in-classroom snacks for every student at a partner school.",
+    body: [
+      "Each classroom's snack bin is refilled every month, and every student receives at least one snack bag — no sign-up or paperwork required. It gives teachers and staff something to offer immediately when a child missed breakfast or just needs help staying focused.",
+    ],
+    quote: "I use the snack bags all the time to help students who are dysregulated. It helps them get to a place where we can have a productive conversation. I think many times their behaviors come from unmet physiological needs (hunger, safety, sleep, etc.).",
+    attribution: "Partner School Principal",
+  },
+  {
+    tag: "Program 2",
+    accent: "leaf",
+    name: "Extended School Break Food Bags",
+    summary: "Five days of breakfast, lunch, and snacks sent home before Thanksgiving, winter, and spring break.",
+    body: [
+      "When school meals pause for an extended break, these bags make sure they don't. Each one is packed with five breakfast items, five lunch items, five or more servings of fruits and vegetables, and fifteen or more snack items — all shelf-stable and easy for a kid to prepare themselves.",
+    ],
+    quote: "At North Linden we see the impact that the Feed The Kids Columbus program has had. It is one that encourages leadership, volunteer opportunities and serves as a warm welcome to both staff and students to receive the snacks from the program. It allows our students to feel comfortable asking for a snack in between breakfast or sometimes before going home in the evening.",
+    attribution: "North Linden Administrator",
+  },
+  {
+    tag: "Program 3",
+    accent: "harvest",
+    name: "Student Athlete Program",
+    summary: "New for the 2025–26 school year — snacks before after-school athletic practice.",
+    body: [
+      "Our newest program, launched as a pilot this year, extends the same philosophy behind our Snack Program to student athletes: kids who are hungry heading into practice can't perform or focus any better than kids who are hungry in the classroom. This program is brand new and doesn't have stats to share yet — check back in next year's Impact Report.",
+    ],
+    isNew: true,
+  },
+];
+---
+
+<SiteLayout
+  title="Our Programs"
+  description="The programs Feed The Kids Columbus runs to keep Central Ohio kids fed — in the classroom, over school breaks, and before practice."
+>
+  <PageHero
+    eyebrow="Who We Are"
+    heading="Our Programs"
+    lede="Because no child should be hungry — in the classroom, over a school break, or heading into practice."
+  />
+
+  <ContentSection heading="What Makes Our Programs Different">
+    <p>
+      FTKC strives to meet kids where they are, ensuring they have direct access to food without barriers
+      like enrollment requirements or paperwork.
+    </p>
+  </ContentSection>
+
+  <section class="principles">
+    <div class="wrap">
+      <ul>
+        {
+          principles.map((p) => (
+            <li>
+              <span class="label">{p.label}</span>
+              <span class="body">{p.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="programs">
+    <div class="wrap">
+      {
+        programs.map((program) => (
+          <article class={`program program-${program.accent}`}>
+            <div class="program-head">
+              <span class="tag">{program.tag}</span>
+              {program.isNew && <span class="new-badge">New</span>}
+              <h2 class="stamp">{program.name}</h2>
+              <p class="summary">{program.summary}</p>
+            </div>
+            <div class="program-body">
+              {program.body.map((p) => (
+                <p>{p}</p>
+              ))}
+              {program.quote && (
+                <blockquote>
+                  <p class="quote">"{program.quote}"</p>
+                  <p class="attr">— {program.attribution}</p>
+                </blockquote>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <style>
+    .principles {
+      padding: 0 0 20px;
+    }
+    .principles ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .principles li {
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .principles .label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .principles .body {
+      display: block;
+      color: var(--color-ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .programs {
+      padding: 50px 0 90px;
+      display: grid;
+      gap: 28px;
+    }
+    .program {
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-left-width: 5px;
+      border-left-style: solid;
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+      padding: 34px 38px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+    }
+    .program-red { border-left-color: var(--color-red); }
+    .program-leaf { border-left-color: var(--color-leaf); }
+    .program-harvest { border-left-color: var(--color-harvest); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+      margin-bottom: 10px;
+    }
+    .new-badge {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-harvest-ink);
+      background: var(--color-harvest);
+      padding: 2px 10px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .program-head h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      margin: 0 0 10px;
+      line-height: 1.05;
+    }
+    .summary {
+      color: var(--color-ink-soft);
+      margin: 0;
+    }
+    .program-body p {
+      color: var(--color-ink-soft);
+      margin: 0 0 16px;
+    }
+    .program-body p:last-child {
+      margin-bottom: 0;
+    }
+    blockquote {
+      margin: 0;
+      padding-left: 18px;
+      border-left: 3px solid var(--line);
+    }
+    blockquote .quote {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--color-ink);
+      margin: 0 0 8px;
+    }
+    blockquote .attr {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-ink-soft);
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .principles ul {
+        grid-template-columns: 1fr;
+      }
+      .program {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</SiteLayout>
