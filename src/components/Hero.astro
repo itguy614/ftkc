@@ -70,7 +70,7 @@ const { eyebrow, heading, highlight, lede, primaryCta, secondaryCta } = Astro.pr
   }
   .hero p.lede {
     font-size: 1.12rem;
-    color: #c8cbda;
+    color: var(--color-band-muted);
     max-width: 46ch;
     margin: 0 0 32px;
   }
@@ -80,7 +80,7 @@ const { eyebrow, heading, highlight, lede, primaryCta, secondaryCta } = Astro.pr
     align-items: center;
   }
   .btn-ghost {
-    border: 1.5px solid rgba(236, 233, 226, 0.4);
+    border: 1.5px solid color-mix(in srgb, var(--color-paper) 40%, transparent);
     color: var(--color-paper);
     font-weight: 700;
     font-size: 0.88rem;
@@ -124,7 +124,7 @@ const { eyebrow, heading, highlight, lede, primaryCta, secondaryCta } = Astro.pr
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(236, 233, 226, 0.06) 1px, transparent 1px);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-paper) 6%, transparent) 1px, transparent 1px);
     background-size: 22px 22px;
     opacity: 0.5;
     z-index: 1;

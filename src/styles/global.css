@@ -35,6 +35,15 @@
   --color-leaf: #5d8b32;
   --color-harvest: #c96a1f;
   --color-harvest-ink: #ffffff;
+  /*
+    Muted body text for "dark band" components (Hero, PageHero, SimpleCta,
+    VillageCta) that intentionally use var(--color-ink) as a background and
+    var(--color-paper) as text to read as a dark navy band with light text.
+    Since --color-ink/--color-paper flip in dark mode, the band itself
+    inverts to a LIGHT background there — this token inverts alongside it so
+    muted text never ends up low-contrast on its own background.
+  */
+  --color-band-muted: #c8cbda;
 }
 
 /*
@@ -53,6 +62,7 @@
     --color-leaf: #86c35a;
     --color-harvest: #f2a35c;
     --color-harvest-ink: #1b1e27;
+    --color-band-muted: #454a5c;
   }
 }
 :root[data-theme="dark"] {
@@ -65,6 +75,7 @@
   --color-leaf: #86c35a;
   --color-harvest: #f2a35c;
   --color-harvest-ink: #1b1e27;
+  --color-band-muted: #454a5c;
 }
 :root[data-theme="light"] {
   --color-ink: #262b3a;
@@ -76,6 +87,7 @@
   --color-leaf: #5d8b32;
   --color-harvest: #c96a1f;
   --color-harvest-ink: #ffffff;
+  --color-band-muted: #c8cbda;
 }
 
 :root {
