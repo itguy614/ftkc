@@ -1,0 +1,83 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { url } from "../../utils/paths";
+
+const staff = [
+  {
+    name: "Eric Rutkowski",
+    title: "Executive Director",
+    photo: url("/images/staff/eric-rutkowski.jpg"),
+  },
+  {
+    name: "Yvonne Peve",
+    title: "Warehouse Manager",
+    photo: url("/images/staff/yvonne-peve.jpg"),
+  },
+];
+---
+
+<SiteLayout title="Staff" description="Meet the Feed The Kids Columbus staff.">
+  <PageHero eyebrow="Who We Are" heading="Staff" />
+
+  <section class="staff">
+    <div class="wrap">
+      <ul>
+        {
+          staff.map((member) => (
+            <li>
+              <img src={member.photo} alt={member.name} width="200" height="200" />
+              <span class="name">{member.name}</span>
+              <span class="title">{member.title}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .staff {
+      padding: 64px 0 90px;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+    li {
+      flex: 0 1 280px;
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+    .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+    .title {
+      display: block;
+      color: var(--color-ink-soft);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+  </style>
+</SiteLayout>
