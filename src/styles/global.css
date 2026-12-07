@@ -27,7 +27,7 @@
   --font-body: "Karla", sans-serif;
 
   --color-ink: #262b3a;
-  --color-ink-soft: #565c6e;
+  --color-ink-soft: #454a5c;
   --color-paper: #f1f2ec;
   --color-card: #ffffff;
   --color-red: #c93b30;
@@ -68,7 +68,7 @@
 }
 :root[data-theme="light"] {
   --color-ink: #262b3a;
-  --color-ink-soft: #565c6e;
+  --color-ink-soft: #454a5c;
   --color-paper: #f1f2ec;
   --color-card: #ffffff;
   --color-red: #c93b30;
