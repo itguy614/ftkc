@@ -1,32 +1,104 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import ContentSection from "../components/ContentSection.astro";
 import { url } from "../utils/paths";
+
+const quickLinks = [
+  { label: "Sign up to volunteer", href: url("/get-involved/volunteer") },
+  { label: "Join the school partner waitlist", href: url("/who-we-are/school-partners") },
+  { label: "Request a resource", href: url("/get-involved/resources") },
+  { label: "Make a donation", href: url("/donate") },
+];
 ---
 
 <SiteLayout title="Contact Us" description="Get in touch with Feed The Kids Columbus.">
   <PageHero eyebrow="Contact Us" heading="We'd love to hear from you." />
 
-  <ContentSection>
-    <h3>Mailing Address</h3>
-    <p>
-      8400 Warner Rd, Suite 600<br />
-      Plain City, OH 43064
-    </p>
+  <section class="contact-layout">
+    <div class="wrap two-col">
+      <div class="info">
+        <h3>Mailing Address</h3>
+        <p>
+          8400 Warner Rd, Suite 600<br />
+          Plain City, OH 43064
+        </p>
 
-    <h3>Email</h3>
-    <p><a href="mailto:info@feedthekidscolumbus.com">info@feedthekidscolumbus.com</a></p>
+        <h3>Email</h3>
+        <p><a href="mailto:info@feedthekidscolumbus.com">info@feedthekidscolumbus.com</a></p>
 
-    <h3>Phone</h3>
-    <p><a href="tel:+19379011016">937.901.1016</a></p>
+        <h3>Phone</h3>
+        <p><a href="tel:+19379011016">937.901.1016</a></p>
+      </div>
 
-    <h3>Looking for something specific?</h3>
-    <ul>
-      <li><a href={url("/get-involved/volunteer")}>Sign up to volunteer</a></li>
-      <li><a href={url("/who-we-are/school-partners")}>Join the school partner waitlist</a></li>
-      <li><a href={url("/get-involved/resources")}>Request a resource</a></li>
-      <li><a href={url("/donate")}>Make a donation</a></li>
-    </ul>
-  </ContentSection>
+      <div class="quick-links">
+        <h3>Looking for something specific?</h3>
+        <ul>
+          {
+            quickLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label} →</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
 </SiteLayout>
+
+<style>
+  .contact-layout {
+    padding: 64px 0 90px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+    color: var(--color-ink);
+  }
+  .info h3:not(:first-child) {
+    margin-top: 28px;
+  }
+  .info p {
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+  .info a,
+  .quick-links a {
+    color: var(--color-red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .quick-links {
+    background: var(--color-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+  }
+  .quick-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .quick-links a {
+    text-decoration: none;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -11,12 +11,13 @@ const src = givingPageId
 ---
 
 <div class="donation-embed">
-  <iframe loading="lazy" title="Donate to Feed The Kids Columbus" src={src} height={height} width="100%" />
+  <iframe title="Donate to Feed The Kids Columbus" src={src} height={height} width="100%" />
 </div>
 
 <style>
   .donation-embed {
     width: 100%;
+    overflow: hidden;
   }
   iframe {
     display: block;
