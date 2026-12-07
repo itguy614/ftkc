@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+import SimpleCta from "../../components/SimpleCta.astro";
+import { url } from "../../utils/paths";
+---
+
+<SiteLayout title="Volunteer" description="Sign up for a packing shift with Feed The Kids Columbus.">
+  <PageHero
+    eyebrow="Get Involved"
+    heading="Pack a shift. Sign the wall."
+    lede="No experience needed — every shift at the warehouse ships real bags to real kids."
+  />
+
+  <ContentSection>
+    <p>
+      Volunteer shifts happen regularly at our warehouse in Plain City. Whether you're coming solo,
+      with friends, or with a group from work, there's a shift that fits — and when you finish, you
+      add your name to our "It Takes A Village" wall alongside everyone else who's shown up.
+    </p>
+    <p>Browse open shifts and sign up directly below.</p>
+  </ContentSection>
+
+  <SimpleCta
+    heading="See open volunteer shifts"
+    cta={{
+      label: "View Shifts on SignUpGenius →",
+      href: "https://www.signupgenius.com/go/904084CABA829AAFC1-54993824-febmay",
+    }}
+    variant="harvest"
+  />
+
+  <ContentSection heading="Group & corporate volunteering">
+    <p>
+      Bringing a group of 10 or more? <a href={url("/contact")}>Contact us</a> to schedule a dedicated packing
+      event for your team, school, or organization.
+    </p>
+  </ContentSection>
+</SiteLayout>

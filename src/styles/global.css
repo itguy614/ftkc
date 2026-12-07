@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Big Shoulders";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/bigshoulders-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/karla-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/karla-700.woff2") format("woff2");
+}
+
+@theme {
+  --font-display: "Big Shoulders", sans-serif;
+  --font-body: "Karla", sans-serif;
+
+  --color-ink: #262b3a;
+  --color-ink-soft: #565c6e;
+  --color-paper: #f1f2ec;
+  --color-card: #ffffff;
+  --color-red: #c93b30;
+  --color-red-ink: #ffffff;
+  --color-leaf: #5d8b32;
+  --color-harvest: #c96a1f;
+  --color-harvest-ink: #ffffff;
+}
+
+/*
+  Theme tokens are re-defined (not re-declared) under dark mode so every
+  Tailwind utility built from `--color-*` (bg-ink, text-red, etc.) and every
+  component style written against var(--color-*) repaints automatically.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #ece9e2;
+    --color-ink-soft: #aeb2c4;
+    --color-paper: #1b1e27;
+    --color-card: #242838;
+    --color-red: #e2574a;
+    --color-red-ink: #1b1e27;
+    --color-leaf: #86c35a;
+    --color-harvest: #f2a35c;
+    --color-harvest-ink: #1b1e27;
+  }
+}
+:root[data-theme="dark"] {
+  --color-ink: #ece9e2;
+  --color-ink-soft: #aeb2c4;
+  --color-paper: #1b1e27;
+  --color-card: #242838;
+  --color-red: #e2574a;
+  --color-red-ink: #1b1e27;
+  --color-leaf: #86c35a;
+  --color-harvest: #f2a35c;
+  --color-harvest-ink: #1b1e27;
+}
+:root[data-theme="light"] {
+  --color-ink: #262b3a;
+  --color-ink-soft: #565c6e;
+  --color-paper: #f1f2ec;
+  --color-card: #ffffff;
+  --color-red: #c93b30;
+  --color-red-ink: #ffffff;
+  --color-leaf: #5d8b32;
+  --color-harvest: #c96a1f;
+  --color-harvest-ink: #ffffff;
+}
+
+:root {
+  --line: rgba(38, 43, 58, 0.16);
+  --shadow:
+    0 1px 0 rgba(38, 43, 58, 0.04),
+    0 12px 28px -16px rgba(38, 43, 58, 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line: rgba(236, 233, 226, 0.14);
+    --shadow:
+      0 1px 0 rgba(0, 0, 0, 0.3),
+      0 16px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  --line: rgba(236, 233, 226, 0.14);
+  --shadow:
+    0 1px 0 rgba(0, 0, 0, 0.3),
+    0 16px 32px -16px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="light"] {
+  --line: rgba(38, 43, 58, 0.16);
+  --shadow:
+    0 1px 0 rgba(38, 43, 58, 0.04),
+    0 12px 28px -16px rgba(38, 43, 58, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.btn-donate {
+  background: var(--color-red);
+  color: var(--color-red-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  border-radius: 3px;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  display: inline-block;
+}

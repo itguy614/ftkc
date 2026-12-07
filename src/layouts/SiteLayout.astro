@@ -1,0 +1,30 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { url } from "../utils/paths";
+
+interface Props {
+  title: string;
+  description?: string;
+  showAnnouncement?: boolean;
+}
+
+const { title, description, showAnnouncement = true } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  {
+    showAnnouncement && (
+      <AnnouncementBar
+        message="Our <strong>2025–26 Impact Report</strong> is here — see what your support built this year."
+        linkText="Read it →"
+        linkHref={url("/who-we-are/impact-reports")}
+      />
+    )
+  }
+  <SiteHeader />
+  <slot />
+  <SiteFooter />
+</BaseLayout>

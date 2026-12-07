@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+import { url } from "../utils/paths";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Ensuring food-insecure children in Central Ohio have the nutrition they need to learn, grow, and thrive.",
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("/favicon.ico")} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · Feed The Kids Columbus</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

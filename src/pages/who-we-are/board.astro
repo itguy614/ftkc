@@ -1,0 +1,140 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { url } from "../../utils/paths";
+
+interface Member {
+  name: string;
+  title: string;
+  photo?: string;
+}
+
+const boardRaw: Member[] = [
+  { name: "Ashley Kanney", title: "Founder", photo: url("/images/board/ashley-kanney.jpg") },
+  { name: "Megan Ogden", title: "Treasurer", photo: url("/images/board/megan-ogden.jpg") },
+  { name: "Meghan Blouir", title: "Board Member", photo: url("/images/board/meghan-blouir.jpg") },
+  { name: "Matt Heater", title: "Board Member", photo: url("/images/board/matt-heater.jpg") },
+  { name: "Dani Prissel", title: "Board Member", photo: url("/images/board/dani-prissel.jpg") },
+  { name: "Sammy Short", title: "Board Member", photo: url("/images/board/sammy-short.jpg") },
+  { name: "Matt Recchiuti", title: "Board Member", photo: url("/images/board/matt-recchiuti.jpg") },
+  { name: "Kurt Wolf", title: "Board Member", photo: url("/images/board/kurt-wolf.jpg") },
+  { name: "Zach Graham", title: "Board Member", photo: url("/images/board/zach-graham.jpg") },
+  { name: "Soley Somma", title: "Board Member", photo: url("/images/board/soley-somma.jpg") },
+];
+
+// Named roles (Founder, Treasurer, etc.) keep their position; everyone with the
+// generic "Board Member" title sorts alphabetically by last name after them.
+const lastName = (name: string) => name.trim().split(/\s+/).pop() ?? name;
+const named = boardRaw.filter((m) => m.title !== "Board Member");
+const unnamed = boardRaw
+  .filter((m) => m.title === "Board Member")
+  .sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)));
+const board: Member[] = [...named, ...unnamed];
+
+const accents = ["red", "leaf", "harvest"] as const;
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
+---
+
+<SiteLayout title="Board of Directors" description="Meet the Feed The Kids Columbus Board of Directors.">
+  <PageHero eyebrow="Who We Are" heading="Board of Directors" />
+
+  <section class="board">
+    <div class="wrap">
+      <ul>
+        {
+          board.map((member, i) => (
+            <li>
+              {member.photo ? (
+                <img class="photo" src={member.photo} alt={member.name} width="96" height="96" />
+              ) : (
+                <div class={`avatar avatar-${accents[i % accents.length]}`} aria-hidden="true">
+                  {initials(member.name)}
+                </div>
+              )}
+              <span class="name">{member.name}</span>
+              <span class="title">{member.title}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .board {
+      padding: 64px 0;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    li {
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--color-ink);
+      margin-bottom: 14px;
+    }
+    .avatar-red {
+      background: rgba(201, 59, 48, 0.16);
+    }
+    .avatar-leaf {
+      background: rgba(93, 139, 50, 0.18);
+    }
+    .avatar-harvest {
+      background: rgba(201, 106, 31, 0.18);
+    }
+    .name {
+      display: block;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .title {
+      display: block;
+      color: var(--color-ink-soft);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+    @media (max-width: 900px) {
+      ul {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</SiteLayout>

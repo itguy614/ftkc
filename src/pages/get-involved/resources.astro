@@ -1,0 +1,153 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { url } from "../../utils/paths";
+
+interface Resource {
+  name: string;
+  desc: string;
+  href: string;
+}
+
+interface Group {
+  heading: string;
+  items: Resource[];
+}
+
+const groups: Group[] = [
+  {
+    heading: "Packing & Snack Programs",
+    items: [
+      { name: "Snack Bag FAQ", desc: "Guidelines for the snack bag program.", href: url("/resources/snack-bag-faq.pdf") },
+      { name: "Allergy Insert", desc: "Printable allergy warning labels for snack bags.", href: url("/resources/allergy-insert.pdf") },
+      { name: "Kindness Card FAQ", desc: "Information about kindness cards.", href: url("/resources/kindness-card-faq.pdf") },
+      { name: "Coloring Cards — Set 1", desc: "Printable coloring activities.", href: url("/resources/coloring-cards-1.pdf") },
+      { name: "Coloring Cards — Set 2", desc: "Printable coloring activities.", href: url("/resources/coloring-cards-2.pdf") },
+    ],
+  },
+  {
+    heading: "Volunteering",
+    items: [
+      { name: "Volunteer Policy", desc: "Policies governing volunteer participation.", href: url("/resources/volunteer-policy.pdf") },
+      { name: "Host a Packing Event FAQ", desc: "Guidance for organizing your own packing event.", href: url("/resources/hosting-a-packing-event-faq.pdf") },
+    ],
+  },
+  {
+    heading: "Host a Drive",
+    items: [
+      { name: "Host a Food Drive FAQ", desc: "Instructions for running a food drive.", href: url("/resources/hosting-a-food-drive-faq.pdf") },
+      { name: "Food Drive Flyer", desc: "Promotional flyer template.", href: url("/resources/food-drive-flyer.pdf") },
+      { name: "Candy Give-Back FAQ", desc: "Program details for our post-holiday candy collection.", href: url("/resources/candy-give-back-faq.png") },
+      { name: "Candy Give-Back Flyer", desc: "Promotional flyer for the candy give-back.", href: url("/resources/candy-give-back-flyer.png") },
+    ],
+  },
+  {
+    heading: "Giving",
+    items: [
+      { name: "In-Kind Donation Receipt", desc: "Receipt documentation for in-kind donations.", href: url("/resources/in-kind-donation-receipt.pdf") },
+    ],
+  },
+];
+---
+
+<SiteLayout title="Resources" description="FAQs, flyers, and policies from Feed The Kids Columbus.">
+  <PageHero
+    eyebrow="Get Involved"
+    heading="Resources"
+    lede="FAQs, flyers, and policies for schools, volunteers, and community partners."
+  />
+
+  <section class="resources">
+    <div class="wrap">
+      {
+        groups.map((group) => (
+          <div class="group">
+            <h2 class="stamp">{group.heading}</h2>
+            <ul>
+              {group.items.map((r) => (
+                <li>
+                  <div>
+                    <span class="name">{r.name}</span>
+                    <span class="desc">{r.desc}</span>
+                  </div>
+                  <a href={r.href} target="_blank" rel="noopener">
+                    Download →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="request">
+        Looking for something you don't see here? <a href={url("/contact")}>Email our team</a> and we'll send it
+        right over.
+      </p>
+    </div>
+  </section>
+
+  <style>
+    .resources {
+      padding: 64px 0 90px;
+    }
+    .group {
+      margin-bottom: 44px;
+    }
+    .group h2 {
+      font-size: 1.3rem;
+      margin: 0 0 16px;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    li {
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    li > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .name {
+      font-weight: 700;
+    }
+    .desc {
+      color: var(--color-ink-soft);
+      font-size: 0.9rem;
+    }
+    li a {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--color-red);
+    }
+    .request {
+      color: var(--color-ink-soft);
+    }
+    .request a {
+      color: var(--color-red);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    @media (max-width: 600px) {
+      li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</SiteLayout>

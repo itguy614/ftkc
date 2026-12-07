@@ -1,0 +1,80 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Hero from "../components/Hero.astro";
+import VillageStats from "../components/VillageStats.astro";
+import OurStory from "../components/OurStory.astro";
+import Mission from "../components/Mission.astro";
+import GetInvolved from "../components/GetInvolved.astro";
+import VillageCta from "../components/VillageCta.astro";
+import { url } from "../utils/paths";
+
+const stats = [
+  { num: "12,000+", label: "children served yearly" },
+  { num: "38", label: "schools supported" },
+  { num: "2.2M+", label: "food items distributed" },
+  { num: "10,000+", label: "volunteer hours given" },
+];
+
+const cards = [
+  {
+    tag: "Give",
+    title: "Fund a week of meals",
+    body: "One gift of $25 packs weekend food for a child for an entire month of school.",
+    linkText: "Donate now →",
+    linkHref: url("/donate"),
+  },
+  {
+    tag: "Pack",
+    title: "Volunteer a packing shift",
+    body: "Join a crew at the warehouse — no experience needed, every shift ships real bags.",
+    linkText: "See open shifts →",
+    linkHref: url("/get-involved/volunteer"),
+  },
+  {
+    tag: "Refer",
+    title: "Nominate a school",
+    body: "Know a school with hungry kids and no program? Tell us — we'll reach out.",
+    linkText: "Start a partnership →",
+    linkHref: url("/who-we-are/school-partners"),
+  },
+];
+---
+
+<SiteLayout title="Home">
+  <Hero
+    eyebrow="#kindnessisntcancelled"
+    heading="Because no child should be"
+    highlight="hungry."
+    lede="What began in one garage with 97 students has grown into a village of neighbors, schools, and volunteers — making sure more than 12,000 kids across 38 Central Ohio schools never go without."
+    primaryCta={{ label: "Donate Now", href: url("/donate") }}
+    secondaryCta={{ label: "See the 2025–26 Impact Report", href: url("/who-we-are/impact-reports") }}
+  />
+
+  <VillageStats stats={stats} />
+
+  <OurStory
+    eyebrow="Our Story"
+    heading="From one garage to a village of support."
+    paragraphs={[
+      "In 2019, it started as a one-time volunteer opportunity in Ashley Kanney's garage, packing weekend food bags for 97 students. The need didn't stop there — so neither did we. Today a village of staff, volunteers, and school partners keeps shelves stocked and bags packed, week after week, school year after school year.",
+      "Every school in our village was invited there by a counselor, nurse, or teacher who saw a child go without — and asked us to help.",
+    ]}
+    quote="No child should have to choose between attention in class and an empty stomach."
+    attribution="Ashley Kanney, Founder"
+  />
+
+  <Mission
+    eyebrow="Our Mission"
+    statement="Ensuring food-insecure children in Central Ohio have the nutrition they need to learn, grow, and thrive."
+    highlight="Central Ohio"
+  />
+
+  <GetInvolved eyebrow="Get Involved" heading="Three ways to join the village" cards={cards} />
+
+  <VillageCta
+    eyebrow="It Takes A Village"
+    heading="Every volunteer signs the wall."
+    body="Pack a shift at the warehouse and add your name to the poster — proof that this only works because neighbors show up for neighbors."
+    cta={{ label: "Volunteer & Sign the Wall →", href: url("/get-involved/volunteer") }}
+  />
+</SiteLayout>

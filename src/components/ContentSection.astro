@@ -1,0 +1,61 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  narrow?: boolean;
+}
+
+const { eyebrow, heading, narrow = true } = Astro.props;
+---
+
+<section class="content-section">
+  <div class="wrap">
+    <div class:list={["inner", { narrow }]}>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {heading && <h2 class="stamp">{heading}</h2>}
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .content-section {
+    padding: 64px 0;
+  }
+  .inner.narrow {
+    max-width: 68ch;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin: 10px 0 24px;
+    line-height: 1.05;
+  }
+  .prose :global(p) {
+    color: var(--color-ink-soft);
+    margin: 0 0 18px;
+  }
+  .prose :global(h3) {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    margin: 32px 0 10px;
+    color: var(--color-ink);
+  }
+  .prose :global(ul) {
+    margin: 0 0 18px;
+    padding-left: 1.2em;
+    color: var(--color-ink-soft);
+    display: grid;
+    gap: 8px;
+  }
+  .prose :global(a) {
+    color: var(--color-red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose :global(strong) {
+    color: var(--color-ink);
+  }
+</style>

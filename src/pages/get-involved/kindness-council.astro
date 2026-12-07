@@ -1,0 +1,138 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import DonationEmbed from "../../components/DonationEmbed.astro";
+import { url } from "../../utils/paths";
+---
+
+<SiteLayout
+  title="Kindness Council"
+  description="Join the Kindness Council, our donor recognition program."
+>
+  <PageHero
+    eyebrow="Get Involved"
+    heading="The Kindness Council"
+    lede="Our community of donors giving $500 or more — one-time or ongoing — to sustain the mission year-round."
+  />
+
+  <section class="kc-layout">
+    <div class="wrap two-col">
+      <div class="col-content">
+        <div class="join-box">
+          <div class="join-amount">
+            <span class="num stamp">$500+</span>
+            <span class="label">to join the Kindness Council</span>
+          </div>
+          <ul>
+            <li><strong>One-time or ongoing</strong> — give it all at once, or spread it out over the year.</li>
+            <li><strong>90%+ goes directly to food</strong> — roughly $1 provides one meal, so a $500 gift feeds about 500 kids.</li>
+            <li><strong>No further obligation</strong> — membership just means continuing to show up for kids across Central Ohio.</li>
+          </ul>
+        </div>
+
+        <div class="prose">
+          <p>
+            The Kindness Council is our recognition program for donors who give $500 or more,
+            joining a core community of supporters helping us combat childhood hunger across
+            Central Ohio.
+          </p>
+          <h3>Ready to join?</h3>
+          <p>
+            Have questions first? <a href={url("/contact")}>Drop us a line</a> and we'll walk you through it.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-form">
+        <DonationEmbed givingPageId="0a2a4d1a-cc5d-4bce-8847-29e2bad62821" height={1061} />
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .kc-layout {
+    padding: 56px 0 90px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .col-content {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .join-box {
+    background: var(--color-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    padding: 30px 34px;
+  }
+  .join-amount {
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  .join-amount .num {
+    display: block;
+    font-size: 2.6rem;
+    color: var(--color-red);
+    line-height: 1;
+  }
+  .join-amount .label {
+    display: block;
+    margin-top: 10px;
+    color: var(--color-ink-soft);
+    font-size: 0.88rem;
+  }
+  .join-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .join-box li {
+    color: var(--color-ink-soft);
+  }
+  .join-box li strong {
+    color: var(--color-ink);
+  }
+
+  .prose p {
+    color: var(--color-ink-soft);
+    margin: 0 0 18px;
+  }
+  .prose h3 {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+    color: var(--color-ink);
+  }
+  .prose a {
+    color: var(--color-red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .col-form {
+    position: sticky;
+    top: 100px;
+  }
+
+  @media (max-width: 900px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .col-form {
+      position: static;
+    }
+  }
+</style>

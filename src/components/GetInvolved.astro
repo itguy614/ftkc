@@ -1,0 +1,118 @@
+---
+interface Card {
+  tag: string;
+  title: string;
+  body: string;
+  linkText?: string;
+  linkHref?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  cards: Card[];
+}
+
+const { eyebrow, heading, cards } = Astro.props;
+const tagColors = ["red", "leaf", "harvest"] as const;
+---
+
+<section class="help">
+  <div class="wrap">
+    <div class="help-head">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="stamp">{heading}</h2>
+      </div>
+    </div>
+    <div class="cards">
+      {
+        cards.map((card, i) => (
+          <div class="card">
+            <span class={`tag tag-${tagColors[i % tagColors.length]}`}>{card.tag}</span>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            {card.linkHref && <a href={card.linkHref}>{card.linkText}</a>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .help {
+    padding: 90px 0;
+  }
+  .help-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    gap: 20px;
+  }
+  .help-head h2 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    margin: 10px 0 0;
+    line-height: 1;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+  }
+  .card {
+    flex: 0 1 260px;
+    background: var(--color-card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 30px 26px;
+    box-shadow: var(--shadow);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .tag-red {
+    background: rgba(201, 59, 48, 0.12);
+    color: var(--color-red);
+  }
+  .tag-leaf {
+    background: rgba(93, 139, 50, 0.14);
+    color: var(--color-leaf);
+  }
+  .tag-harvest {
+    background: rgba(201, 106, 31, 0.14);
+    color: var(--color-harvest);
+  }
+  .card h3 {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+  }
+  .card p {
+    color: var(--color-ink-soft);
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+  }
+  .card a {
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .card {
+      flex-basis: 100%;
+    }
+  }
+</style>

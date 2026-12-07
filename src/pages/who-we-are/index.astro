@@ -1,0 +1,87 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+import GetInvolved from "../../components/GetInvolved.astro";
+import { url } from "../../utils/paths";
+
+const values = [
+  {
+    tag: "Respect",
+    title: "Respect",
+    body: "We recognize the inherent worth and dignity of every person and treat all with equality and compassion.",
+  },
+  {
+    tag: "Integrity",
+    title: "Integrity",
+    body: "We act with honesty, trust, and transparency — and deliver on our commitments.",
+  },
+  {
+    tag: "Collaboration",
+    title: "Collaboration",
+    body: "We build strong relationships and partnerships with a diversity of people and organizations who share our vision of a healthy, hunger-free community.",
+  },
+  {
+    tag: "Accountability",
+    title: "Accountability",
+    body: "We maintain public trust through the effective use and stewardship of the resources entrusted to us, mindful that our mission is accomplished through the generosity of others.",
+  },
+];
+
+const links = [
+  {
+    tag: "Who's Involved",
+    title: "Board of Directors",
+    body: "Meet the volunteers who lead Feed The Kids Columbus.",
+    linkText: "Meet the board →",
+    linkHref: url("/who-we-are/board"),
+  },
+  {
+    tag: "Where We Work",
+    title: "School Partners",
+    body: "See how a school joins our village — and what's next for new partnerships.",
+    linkText: "Learn more →",
+    linkHref: url("/who-we-are/school-partners"),
+  },
+  {
+    tag: "The Numbers",
+    title: "Impact Reports",
+    body: "Our 2025–26 Impact Report and past years' results.",
+    linkText: "See the report →",
+    linkHref: url("/who-we-are/impact-reports"),
+  },
+  {
+    tag: "Thank You",
+    title: "Circle of Impact",
+    body: "The partners whose generosity has helped advance our mission.",
+    linkText: "See who's in the circle →",
+    linkHref: url("/who-we-are/circle-of-impact"),
+  },
+  {
+    tag: "Our Commitment",
+    title: "Non-Discrimination Policy",
+    body: "Our commitment to equal opportunity in every program we run.",
+    linkText: "Read the policy →",
+    linkHref: url("/who-we-are/non-discrimination-policy"),
+  },
+];
+---
+
+<SiteLayout title="Who We Are" description="Our mission, values, and the people behind Feed The Kids Columbus.">
+  <PageHero eyebrow="Who We Are" heading="A village built on respect, integrity, and showing up." />
+
+  <ContentSection heading="Our Mission">
+    <p>
+      Feed The Kids Columbus strives to ensure food insecure children in Central Ohio have access to
+      nutritional meals and snacks so they are able to learn and grow.
+    </p>
+    <p>
+      We maintain the trust of our community through the effective use and stewardship of the
+      resources entrusted to us, and we are mindful that our mission is accomplished through the
+      generosity of others.
+    </p>
+  </ContentSection>
+
+  <GetInvolved eyebrow="Our Values" heading="What guides the village" cards={values} />
+  <GetInvolved eyebrow="Go Deeper" heading="More about our organization" cards={links} />
+</SiteLayout>

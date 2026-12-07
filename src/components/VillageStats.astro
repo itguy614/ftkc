@@ -1,0 +1,94 @@
+---
+interface Stat {
+  num: string;
+  label: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+const tilts = [-6, 4, -3, 5];
+---
+
+<section class="village-stats">
+  <div class="wrap">
+    <div class="badges">
+      {
+        stats.map((stat, i) => (
+          <div class="badge">
+            <div class="badge-mark" style={`transform: rotate(${tilts[i % tilts.length]}deg)`}>
+              <svg viewBox="0 0 32 16" aria-hidden="true">
+                <path
+                  d="M2 12 Q6 2 10 10 T18 6 T30 9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="num stamp">{stat.num}</div>
+            <div class="label">{stat.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .village-stats {
+    padding: 56px 0 50px;
+  }
+  .badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .badge {
+    text-align: center;
+  }
+  .badge-mark {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px dashed var(--color-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    color: var(--color-red);
+  }
+  .badge:nth-child(2) .badge-mark {
+    border-color: var(--color-leaf);
+    color: var(--color-leaf);
+  }
+  .badge:nth-child(3) .badge-mark {
+    border-color: var(--color-harvest);
+    color: var(--color-harvest);
+  }
+  .badge-mark svg {
+    width: 26px;
+    height: 13px;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+  .label {
+    font-size: 0.86rem;
+    color: var(--color-ink-soft);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .badges {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 36px;
+    }
+  }
+</style>

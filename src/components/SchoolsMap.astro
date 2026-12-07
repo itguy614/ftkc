@@ -1,0 +1,102 @@
+---
+import { schools } from "../data/schools";
+
+const schoolCount = schools.filter((s) => s.type !== "Community Partner").length;
+const partnerCount = schools.length - schoolCount;
+---
+
+<section class="schools-map">
+  <div class="wrap">
+    <p class="legend">
+      <span><i class="dot dot-red"></i> School ({schoolCount})</span>
+      <span><i class="dot dot-harvest"></i> Community Partner ({partnerCount})</span>
+    </p>
+    <div id="partner-map" role="img" aria-label="Map of Feed The Kids Columbus partner schools and community sites across Central Ohio"></div>
+  </div>
+</section>
+
+<style>
+  .schools-map {
+    padding: 0 0 70px;
+  }
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+    color: var(--color-ink-soft);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red {
+    background: var(--color-red);
+  }
+  .dot-harvest {
+    background: var(--color-harvest);
+  }
+  #partner-map {
+    height: 520px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+  }
+  :global(.ftkc-pin) {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--color-red);
+    background: var(--color-card);
+  }
+  :global(.ftkc-pin.partner) {
+    border-color: var(--color-harvest);
+  }
+  :global(.leaflet-popup-content-wrapper) {
+    border-radius: 4px;
+  }
+</style>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+  import { schools } from "../data/schools";
+
+  const el = document.getElementById("partner-map");
+  if (el) {
+    const map = L.map(el, { scrollWheelZoom: false }).setView([39.98, -83.0], 10);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    const bounds: [number, number][] = [];
+
+    for (const s of schools) {
+      const isPartner = s.type === "Community Partner";
+      const icon = L.divIcon({
+        className: `ftkc-pin${isPartner ? " partner" : ""}`,
+        iconSize: [16, 16],
+      });
+      const subtitle = isPartner ? "Community Partner" : [s.type, s.district].filter(Boolean).join(" · ");
+      L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<strong>${s.name}</strong><br>${subtitle}`);
+      bounds.push([s.lat, s.lng]);
+    }
+
+    if (bounds.length) {
+      map.fitBounds(bounds, { padding: [24, 24] });
+    }
+  }
+</script>

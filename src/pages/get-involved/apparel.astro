@@ -1,0 +1,30 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+import SimpleCta from "../../components/SimpleCta.astro";
+---
+
+<SiteLayout
+  title="Apparel Shop"
+  description="Shop Feed The Kids Columbus apparel — proceeds support our mission."
+>
+  <PageHero
+    eyebrow="Get Involved"
+    heading="Wear the village."
+    lede="Every purchase supports classroom snacks and weekend food bags for Central Ohio kids."
+  />
+
+  <ContentSection>
+    <p>
+      Our official apparel store is hosted through PrintYourCause, offering t-shirts, hoodies, and
+      more featuring the Feed The Kids Columbus wagon. Every order helps fund classroom snacks and
+      weekend food bags for kids across Central Ohio.
+    </p>
+  </ContentSection>
+
+  <SimpleCta
+    heading="Shop the official apparel store"
+    cta={{ label: "Visit the Shop →", href: "https://shop.printyourcause.com/campaigns/FeedtheKids-Columbus" }}
+  />
+</SiteLayout>

@@ -1,0 +1,135 @@
+---
+import { url } from "../utils/paths";
+const nav = [
+  { label: "Who We Are", href: url("/who-we-are") },
+  { label: "Reasons To Give", href: url("/reasons-to-give") },
+  { label: "Get Involved", href: url("/get-involved") },
+  { label: "Contact", href: url("/contact") },
+];
+---
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <a href={url("/")} class="brand-mark">
+        <img src={url("/logo.png")} alt="Feed The Kids Columbus" width="416" height="376" />
+      </a>
+    </div>
+    <nav class="primary">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="btn-donate nav-donate" href={url("/donate")}>Donate Now</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header.site {
+    background: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+  }
+  header.site.scrolled {
+    background: color-mix(in srgb, var(--color-paper) 90%, transparent);
+    box-shadow: 0 6px 20px -8px rgba(38, 43, 58, 0.22);
+  }
+  header.site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 84px;
+    padding: 0 28px;
+    overflow: visible;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    background: #f4f3ee;
+    border-radius: 8px;
+    padding: 12px 20px 10px;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    transition: padding 0.3s ease;
+  }
+  .brand-mark img {
+    height: 100px;
+    width: auto;
+    display: block;
+    transition: height 0.3s ease;
+  }
+  header.site.scrolled .brand-mark {
+    padding: 6px 14px 5px;
+  }
+  header.site.scrolled .brand-mark img {
+    height: 40px;
+  }
+  nav.primary {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+  }
+  nav.primary a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+  }
+  nav.primary a:hover {
+    color: var(--color-ink);
+  }
+  nav.primary a.nav-donate,
+  nav.primary a.nav-donate:hover {
+    color: var(--color-red-ink);
+  }
+  .nav-donate {
+    position: relative;
+    margin-left: 4px;
+    animation: donatePulse 2.6s ease-out infinite;
+  }
+  .nav-donate:hover {
+    animation-play-state: paused;
+  }
+  @keyframes donatePulse {
+    0% {
+      box-shadow: var(--shadow), 0 0 0 0 color-mix(in srgb, var(--color-red) 55%, transparent);
+    }
+    70% {
+      box-shadow: var(--shadow), 0 0 0 11px color-mix(in srgb, var(--color-red) 0%, transparent);
+    }
+    100% {
+      box-shadow: var(--shadow), 0 0 0 0 color-mix(in srgb, var(--color-red) 0%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-donate {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    nav.primary {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("header.site");
+  const threshold = 48;
+  function onScroll() {
+    header?.classList.toggle("scrolled", window.scrollY > threshold);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>

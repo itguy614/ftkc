@@ -1,0 +1,143 @@
+---
+import { url } from "../utils/paths";
+interface Props {
+  eyebrow: string;
+  heading: string;
+  highlight: string;
+  lede: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+
+const { eyebrow, heading, highlight, lede, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hero-eyebrow">{eyebrow}</p>
+      <h1 class="stamp">
+        {heading} <em>{highlight}</em>
+      </h1>
+      <p class="lede">{lede}</p>
+      <div class="hero-ctas">
+        <a class="btn-donate" href={primaryCta.href}>{primaryCta.label}</a>
+        <a class="btn-ghost" href={secondaryCta.href}>{secondaryCta.label}</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-logo-tag">
+        <img src={url("/logo.png")} alt="Feed The Kids Columbus" width="416" height="376" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 90px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-harvest);
+    margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 0.96;
+    margin: 0 0 22px;
+    color: var(--color-paper);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--color-harvest);
+  }
+  .hero p.lede {
+    font-size: 1.12rem;
+    color: #c8cbda;
+    max-width: 46ch;
+    margin: 0 0 32px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-ghost {
+    border: 1.5px solid rgba(236, 233, 226, 0.4);
+    color: var(--color-paper);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 11px 20px;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .hero-art {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-logo-tag {
+    background: #f4f3ee;
+    border-radius: 10px;
+    padding: 34px 38px 30px;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+    transform: rotate(2.5deg);
+    position: relative;
+  }
+  .hero-logo-tag::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    background: var(--color-harvest);
+    border-radius: 50%;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  }
+  .hero-logo-tag img {
+    width: 240px;
+    height: auto;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(236, 233, 226, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.5;
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 220px;
+      margin: 0 auto 30px;
+    }
+  }
+</style>

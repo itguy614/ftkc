@@ -1,0 +1,26 @@
+---
+interface Props {
+  givingPageId?: string;
+  height?: number;
+}
+
+const { givingPageId, height = 1800 } = Astro.props;
+const src = givingPageId
+  ? `https://feedthekidscolumbus.ddock.gives?givingPageId=${givingPageId}&showBg`
+  : `https://feedthekidscolumbus.ddock.gives?showBg`;
+---
+
+<div class="donation-embed">
+  <iframe loading="lazy" title="Donate to Feed The Kids Columbus" src={src} height={height} width="100%" />
+</div>
+
+<style>
+  .donation-embed {
+    width: 100%;
+  }
+  iframe {
+    display: block;
+    border: 0;
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import GetInvolved from "../../components/GetInvolved.astro";
+import VillageCta from "../../components/VillageCta.astro";
+import { url } from "../../utils/paths";
+
+const cards = [
+  {
+    tag: "Pack",
+    title: "Volunteer a packing shift",
+    body: "Join a crew at the warehouse — no experience needed, every shift ships real bags.",
+    linkText: "See open shifts →",
+    linkHref: url("/get-involved/volunteer"),
+  },
+  {
+    tag: "Give",
+    title: "Join the Kindness Council",
+    body: "A gift of $500 or more makes you part of our core community of supporters.",
+    linkText: "Learn more →",
+    linkHref: url("/get-involved/kindness-council"),
+  },
+  {
+    tag: "Wear",
+    title: "Shop the apparel store",
+    body: "Rep the village — proceeds support meals and snacks for Central Ohio kids.",
+    linkText: "Shop now →",
+    linkHref: url("/get-involved/apparel"),
+  },
+  {
+    tag: "Share",
+    title: "Request resources",
+    body: "FAQs, flyers, and policies for packing events, food drives, and more.",
+    linkText: "Browse resources →",
+    linkHref: url("/get-involved/resources"),
+  },
+];
+---
+
+<SiteLayout title="Get Involved" description="Ways to join the Feed The Kids Columbus village.">
+  <PageHero eyebrow="Get Involved" heading="There's a place for you in the village." />
+
+  <GetInvolved eyebrow="Ways To Help" heading="Pick where you fit" cards={cards} />
+
+  <VillageCta
+    eyebrow="It Takes A Village"
+    heading="Every volunteer signs the wall."
+    body="Pack a shift at the warehouse and add your name to the poster — proof that this only works because neighbors show up for neighbors."
+    cta={{ label: "Volunteer & Sign the Wall →", href: url("/get-involved/volunteer") }}
+  />
+</SiteLayout>

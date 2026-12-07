@@ -1,0 +1,34 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContentSection from "../components/ContentSection.astro";
+import SimpleCta from "../components/SimpleCta.astro";
+import { url } from "../utils/paths";
+---
+
+<SiteLayout title="Reasons To Give" description="Why your gift to Feed The Kids Columbus matters.">
+  <PageHero eyebrow="Reasons To Give" heading="Big things happen because neighbors show up." />
+
+  <ContentSection>
+    <p>
+      We're doing big things here at Feed The Kids Columbus, and we are incredibly appreciative of
+      your generosity and kindness believing in our mission to fight childhood hunger.
+    </p>
+    <p>
+      If you find it in your heart to give, we invite you to consider making a donation to Feed The
+      Kids Columbus. Your generosity ensures that we can provide nourishment and support to more
+      than 12,000 children in our community.
+    </p>
+    <p>
+      Feed The Kids Columbus strives to ensure food insecure children in Central Ohio have access to
+      nutritional meals and snacks so they are able to learn and grow.
+    </p>
+  </ContentSection>
+
+  <SimpleCta
+    eyebrow="Give Today"
+    heading="Your gift feeds a child in our village."
+    body="Every dollar goes toward getting a child the nutrition they need to focus, learn, and grow."
+    cta={{ label: "Donate Now", href: url("/donate") }}
+  />
+</SiteLayout>

@@ -1,0 +1,75 @@
+---
+interface Props {
+  message: string;
+  linkText?: string;
+  linkHref?: string;
+}
+
+const { message, linkText = "Read it →", linkHref = "#" } = Astro.props;
+---
+
+<div class="topbar">
+  <div class="wrap">
+    <p set:html={message} />
+    {linkHref && <a href={linkHref}>{linkText}</a>}
+    <button class="topbar-close" aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
+
+<style>
+  .topbar {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    position: relative;
+    z-index: 90;
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px 56px;
+    position: relative;
+  }
+  .topbar p {
+    margin: 0;
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+  .topbar p :global(strong) {
+    color: var(--color-harvest);
+    font-weight: 700;
+  }
+  .topbar a {
+    color: var(--color-paper);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(236, 233, 226, 0.55);
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .topbar-close:hover {
+    color: var(--color-paper);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".topbar-close").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btn.closest(".topbar")?.remove();
+    });
+  });
+</script>

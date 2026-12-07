@@ -1,0 +1,212 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+
+interface Donor {
+  name: string;
+  url?: string;
+}
+
+interface YearGroup {
+  year: string;
+  donors: Donor[];
+}
+
+const groups: YearGroup[] = [
+  {
+    year: "2025–2026",
+    donors: [
+      { name: "The Montei Foundation" },
+      { name: "Crawford Hoying Foundation", url: "https://www.crawfordhoyingfoundation.com/" },
+      { name: "United Way of Central Ohio", url: "https://liveunitedcentralohio.org/" },
+      { name: "The Kanney Family" },
+      { name: "Trinity United Methodist Church", url: "https://www.trinityumchurch.com/" },
+      {
+        name: "Franklin County Board of Commissioners",
+        url: "https://www.franklincountyohio.gov/Agency-Directory/Board-of-Commissioners",
+      },
+      { name: "RISCPoint", url: "https://www.riscpoint.com/" },
+      { name: "The Palmer Family" },
+      { name: "The Harry C. Moores Foundation" },
+      {
+        name: "Nationwide Children's Hospital",
+        url: "https://www.nationwidechildrens.org/about-us/population-health-and-wellness/healthy-neighborhoods-healthy-families",
+      },
+      { name: "The Prissel Family" },
+      { name: "Alston Construction", url: "https://alstonco.com/" },
+      { name: "Cxstomer, LLC", url: "https://cxstomer.com/" },
+      { name: "NetJets", url: "https://www.netjets.com/en-us/" },
+      { name: "Steel Services, Inc.", url: "https://steelservices.com/" },
+      { name: "The Short Family" },
+      { name: "Lindy Infante Foundation", url: "https://lindyinfantefoundation.org/" },
+      { name: "The Meyer Family" },
+      {
+        name: "Stand Out for Good, Inc. (Altar'd State)",
+        url: "https://www.altardstate.com/stand-out-for-good/",
+      },
+      { name: "The Reid Family" },
+      { name: "D7 Foundation" },
+      { name: "Dublin Charity Cup", url: "https://www.dublinsoccer.net/dublin-charity-cup" },
+      { name: "Primrose" },
+      { name: "The Williams Family" },
+      { name: "Robert Steenson" },
+      { name: "Progressive Medical Solutions, LLC", url: "https://www.progressivemedsolutions.com/" },
+      { name: "Gordon Flesch Charitable Foundation, Inc.", url: "https://www.gflesch.com/givingback" },
+      { name: "The Coleman Family" },
+      { name: "Advocates For Kids", url: "https://www.adv4kids.org/" },
+      { name: "Besa", url: "https://besa.org/" },
+      { name: "Short North Rotary Foundation", url: "https://www.shortnorthrotary.com/" },
+      {
+        name: "Orthopedic One Surgery Center at Easton",
+        url: "https://www.orthopedicone.com/locations/surgery-center-at-easton/",
+      },
+      { name: "Crafted Maintenance Solutions", url: "https://www.craftedmaintenancesolutions.com/" },
+      { name: "The Ashcraft Family" },
+      { name: "The Philbin Family" },
+      { name: "AWS Data Centers – Amazon" },
+      { name: "St. Brigid of Kildare School", url: "https://stbrigidofkildare.com/" },
+      { name: "Mike Brown" },
+      { name: "The Wolf Family" },
+      { name: "The Ohio State University – Office of Student Life", url: "https://studentlife.osu.edu/" },
+      { name: "Schneider Downs – Columbus", url: "https://schneiderdowns.com/" },
+      { name: "Schellman & Co.", url: "https://www.schellman.com/" },
+    ],
+  },
+  {
+    year: "2024–2025",
+    donors: [
+      { name: "Unlimited Contracting Solutions, LLC (UCS)", url: "https://lithko.com/burg/columbus-ucs/" },
+      { name: "The Montei Foundation" },
+      { name: "Trinity United Methodist Church", url: "https://www.trinityumchurch.com/" },
+      { name: "United Way of Central Ohio", url: "https://liveunitedcentralohio.org/" },
+      { name: "Progressive Medical Solutions, LLC", url: "https://www.progressivemedsolutions.com/" },
+      { name: "Mid Ohio Food Collective", url: "https://mofc.org/" },
+      {
+        name: "Franklin County Board of Commissioners",
+        url: "https://www.franklincountyohio.gov/Agency-Directory/Board-of-Commissioners",
+      },
+      { name: "Miles-McClellan Construction", url: "https://mmbuildings.com/" },
+      { name: "Liberty General Contracting", url: "https://www.facebook.com/libertygeneralcontracting/" },
+      { name: "Steel Services, Inc.", url: "https://www.steelservicesinc.com/" },
+      { name: "Lucy Depp Light Show", url: "https://ldplights.com/" },
+      {
+        name: "Nationwide Children's Hospital",
+        url: "https://www.nationwidechildrens.org/about-us/population-health-and-wellness/healthy-neighborhoods-healthy-families",
+      },
+      { name: "Shiseido Co., Ltd", url: "https://corp.shiseido.com/en/" },
+      { name: "The Prissel Family" },
+      { name: "The Harry C. Moores Foundation" },
+      { name: "ASI Commercial Roofing & Maintenance", url: "https://asirfg.com/" },
+      { name: "Penske Training", url: "https://www.pensketruckrental.com/" },
+      { name: "Desco Floor Systems", url: "https://descofloors.com/" },
+      {
+        name: "Dr. Terrence Philbin, Orthopedic Foot & Ankle",
+        url: "https://orthofootankle.com/physicians/terrence-m-philbin-do",
+      },
+      {
+        name: "Safelite AutoGlass Foundation",
+        url: "https://www.safelite.com/about-safelite/safelite-autoglass-foundation",
+      },
+      { name: "Health Care Logistics, Inc.", url: "https://www.gohcl.com/" },
+      { name: "Innovative Office Solutions, Inc.", url: "https://ios-inc.com/" },
+      { name: "Cxstomer, LLC", url: "https://cxstomer.com/" },
+      { name: "The Olivia Claire Obrokta Foundation", url: "https://ocofoundation.com/" },
+      {
+        name: "The Ohio State University – John Glenn College of Public Affairs",
+        url: "https://glenn.osu.edu/",
+      },
+      { name: "Primrose", url: "https://www.primroseschools.com/locations/columbus-metro" },
+      {
+        name: "Orthopedic One Surgery Center at Easton",
+        url: "https://www.orthopedicone.com/locations/surgery-center-at-easton/",
+      },
+      { name: "Doug & Aimee Barbin" },
+      { name: "Cory Eyink" },
+      { name: "The Zakrajsek Family" },
+      { name: "The Coleman Family" },
+      { name: "SEA, Ltd.", url: "https://sealimited.com/" },
+      { name: "Penske Truck Rental", url: "https://www.pensketruckrental.com/" },
+      { name: "Schellman & Co.", url: "https://www.schellman.com/" },
+      { name: "Frankenmuth Insurance Foundation", url: "https://www.fmins.com/" },
+    ],
+  },
+];
+
+const accents = ["red", "leaf", "harvest"] as const;
+---
+
+<SiteLayout
+  title="Circle of Impact"
+  description="Recognizing the partners whose generosity advances the Feed The Kids Columbus mission."
+>
+  <PageHero
+    eyebrow="Who We Are"
+    heading="Circle of Impact"
+    lede="The Circle of Impact recognizes leading partners whose generosity has helped advance our mission. These supporters have chosen public acknowledgment for their role in nourishing students across Central Ohio."
+  />
+
+  {
+    groups.map((group) => (
+      <ContentSection heading={`${group.year} Circle of Impact`} narrow={false}>
+        <ul class="donor-wall">
+          {group.donors.map((donor, i) =>
+            donor.url ? (
+              <li>
+                <a class={`chip chip-${accents[i % accents.length]}`} href={donor.url} target="_blank" rel="noopener">
+                  {donor.name}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <span class={`chip chip-${accents[i % accents.length]}`}>{donor.name}</span>
+              </li>
+            )
+          )}
+        </ul>
+      </ContentSection>
+    ))
+  }
+
+  <style>
+    /*
+      Selectors below are deliberately written as compound descendant
+      selectors (e.g. ".donor-wall .chip") rather than bare ".chip". This
+      page's list lives inside <ContentSection>'s `.prose` wrapper, whose
+      generic typographic defaults for plain prose lists (.prose ul, .prose a)
+      sit one specificity point above a bare class selector and would
+      otherwise silently override this component's layout and link color.
+    */
+    ul.donor-wall {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .donor-wall .chip {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    .donor-wall a.chip:hover {
+      background: var(--color-paper);
+    }
+    .donor-wall .chip-red {
+      border-color: color-mix(in srgb, var(--color-red) 35%, var(--line));
+    }
+    .donor-wall .chip-leaf {
+      border-color: color-mix(in srgb, var(--color-leaf) 35%, var(--line));
+    }
+    .donor-wall .chip-harvest {
+      border-color: color-mix(in srgb, var(--color-harvest) 35%, var(--line));
+    }
+  </style>
+</SiteLayout>

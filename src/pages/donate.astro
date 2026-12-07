@@ -1,0 +1,46 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContentSection from "../components/ContentSection.astro";
+import DonationEmbed from "../components/DonationEmbed.astro";
+import { url } from "../utils/paths";
+---
+
+<SiteLayout
+  title="Donate Now"
+  description="Donate to Feed The Kids Columbus and help ensure no child goes hungry."
+  showAnnouncement={false}
+>
+  <PageHero
+    eyebrow="Give Today"
+    heading="Every dollar helps a child learn, grow, and thrive."
+    lede="Your gift goes directly toward classroom snacks, weekend food bags, and the volunteers who pack them."
+  />
+
+  <DonationEmbed height={1800} />
+
+  <ContentSection narrow={false}>
+    <h3>Other ways to give</h3>
+    <ul>
+      <li>
+        <strong>By mail:</strong> make checks payable to Feed The Kids Columbus and send to 8400
+        Warner Rd, Suite 600, Plain City, OH 43064.
+      </li>
+      <li>
+        <strong>Monthly giving &amp; major gifts:</strong> join the <a href={url("/get-involved/kindness-council")}
+          >Kindness Council</a
+        > with a gift of $500 or more — over 90% of donations go directly toward food and supplies
+        for children in need.
+      </li>
+      <li>
+        <strong>In-kind donations:</strong> <a href={url("/contact")}>contact us</a> about donating food, supplies,
+        or packing-event space.
+      </li>
+    </ul>
+
+    <p>
+      Feed The Kids Columbus is a 501(c)(3) nonprofit. Questions about giving?
+      <a href={url("/contact")}>Reach out to our team</a>.
+    </p>
+  </ContentSection>
+</SiteLayout>

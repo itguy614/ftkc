@@ -1,0 +1,38 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContentSection from "../../components/ContentSection.astro";
+import SchoolsMap from "../../components/SchoolsMap.astro";
+import { url } from "../../utils/paths";
+---
+
+<SiteLayout
+  title="School Partners"
+  description="Where Feed The Kids Columbus works across Central Ohio."
+>
+  <PageHero eyebrow="Who We Are" heading="School Partners" />
+
+  <ContentSection narrow={false}>
+    <p>
+      Feed The Kids Columbus currently partners with schools and community sites across five
+      Central Ohio districts, providing classroom snacks, weekend food bags, and extended-break
+      meals to more than 12,000 students each year.
+    </p>
+  </ContentSection>
+
+  <SchoolsMap />
+
+  <ContentSection>
+    <p>
+      <strong>At this time, Feed The Kids Columbus does not have the resources to add new partner
+      schools into our program</strong>, but we hope to in the future. We will continue to assess
+      our waitlist, the needs of children, and strategize on ways to address unmet needs.
+    </p>
+    <h3>Interested in partnering with us?</h3>
+    <p>
+      We currently partner with elementary schools. If your school is interested in joining our
+      waitlist, <a href={url("/contact")}>reach out to our team</a> and we'll follow up when additional
+      resources are secured.
+    </p>
+  </ContentSection>
+</SiteLayout>

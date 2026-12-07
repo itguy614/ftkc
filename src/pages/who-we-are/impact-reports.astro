@@ -1,0 +1,99 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { url } from "../../utils/paths";
+
+const reports = [
+  {
+    year: "2025–2026",
+    href: url("/reports/2025-2026.pdf"),
+    highlight: "12,000+ students served across 38 schools · 2.2M+ food items distributed",
+  },
+  {
+    year: "2024–2025",
+    href: url("/reports/2024-2025.pdf"),
+    highlight: "11,500 children served across 34 schools · 2M+ food items distributed",
+  },
+  {
+    year: "2023–2024",
+    href: url("/reports/2023-2024.pdf"),
+    highlight: "8,600 children served across 30 schools · 1.68M food items distributed",
+  },
+  {
+    year: "2022–2023",
+    href: url("/reports/2022-2023.pdf"),
+    highlight: "~7,000 students served across 25 schools · 992K+ food items distributed",
+  },
+];
+---
+
+<SiteLayout title="Impact Reports" description="Feed The Kids Columbus impact reports.">
+  <PageHero eyebrow="Who We Are" heading="Impact Reports" lede="See what your support built, year by year." />
+
+  <section class="reports">
+    <div class="wrap">
+      <ul>
+        {
+          reports.map((r) => (
+            <li>
+              <div>
+                <span class="year">{r.year}</span>
+                <span class="highlight">{r.highlight}</span>
+              </div>
+              <a href={r.href} target="_blank" rel="noopener">
+                Download PDF →
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .reports {
+      padding: 64px 0 90px;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    li {
+      background: var(--color-card);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .year {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-right: 16px;
+    }
+    .highlight {
+      color: var(--color-ink-soft);
+      font-size: 0.92rem;
+    }
+    li a {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--color-red);
+    }
+    @media (max-width: 600px) {
+      li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</SiteLayout>

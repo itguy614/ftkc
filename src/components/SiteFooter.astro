@@ -1,0 +1,131 @@
+---
+import { url } from "../utils/paths";
+const columns = [
+  {
+    heading: "Who We Are",
+    links: [
+      { label: "Mission & Values", href: url("/who-we-are") },
+      { label: "Board", href: url("/who-we-are/board") },
+      { label: "School Partners", href: url("/who-we-are/school-partners") },
+      { label: "Impact Reports", href: url("/who-we-are/impact-reports") },
+      { label: "Circle of Impact", href: url("/who-we-are/circle-of-impact") },
+    ],
+  },
+  {
+    heading: "Get Involved",
+    links: [
+      { label: "Volunteer", href: url("/get-involved/volunteer") },
+      { label: "Kindness Council", href: url("/get-involved/kindness-council") },
+      { label: "Apparel Shop", href: url("/get-involved/apparel") },
+      { label: "Resources", href: url("/get-involved/resources") },
+    ],
+  },
+  {
+    heading: "Contact",
+    links: [
+      { label: "info@feedthekidscolumbus.com", href: "mailto:info@feedthekidscolumbus.com" },
+      { label: "937.901.1016", href: "tel:+19379011016" },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand-word">FEED THE KIDS<span>COLUMBUS</span></div>
+      <p class="address">8400 Warner Rd, Suite 600<br />Plain City, OH 43064</p>
+    </div>
+    {
+      columns.map((col) => (
+        <div>
+          <h4>{col.heading}</h4>
+          <ul>
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="foot-bottom">
+    <span>© {year} Feed The Kids Columbus</span>
+    <span>
+      501(c)(3) nonprofit &middot;
+      <a href={url("/who-we-are/non-discrimination-policy")}>Non-Discrimination Policy</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 54px 0 40px;
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .brand-word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.32rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    margin-bottom: 14px;
+  }
+  .brand-word span {
+    display: block;
+    font-size: 0.85em;
+    color: var(--color-ink-soft);
+    font-weight: 800;
+  }
+  .address {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    max-width: 32ch;
+  }
+  footer h4 {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin: 0 0 16px;
+  }
+  footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  footer a {
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  footer a:hover {
+    color: var(--color-red);
+  }
+  .foot-bottom {
+    max-width: 1180px;
+    margin: 40px auto 0;
+    padding: 20px 28px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 900px) {
+    footer .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

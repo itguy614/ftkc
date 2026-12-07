@@ -1,0 +1,32 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContentSection from "../components/ContentSection.astro";
+import { url } from "../utils/paths";
+---
+
+<SiteLayout title="Contact Us" description="Get in touch with Feed The Kids Columbus.">
+  <PageHero eyebrow="Contact Us" heading="We'd love to hear from you." />
+
+  <ContentSection>
+    <h3>Mailing Address</h3>
+    <p>
+      8400 Warner Rd, Suite 600<br />
+      Plain City, OH 43064
+    </p>
+
+    <h3>Email</h3>
+    <p><a href="mailto:info@feedthekidscolumbus.com">info@feedthekidscolumbus.com</a></p>
+
+    <h3>Phone</h3>
+    <p><a href="tel:+19379011016">937.901.1016</a></p>
+
+    <h3>Looking for something specific?</h3>
+    <ul>
+      <li><a href={url("/get-involved/volunteer")}>Sign up to volunteer</a></li>
+      <li><a href={url("/who-we-are/school-partners")}>Join the school partner waitlist</a></li>
+      <li><a href={url("/get-involved/resources")}>Request a resource</a></li>
+      <li><a href={url("/donate")}>Make a donation</a></li>
+    </ul>
+  </ContentSection>
+</SiteLayout>
