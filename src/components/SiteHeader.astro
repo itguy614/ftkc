@@ -32,8 +32,15 @@ const nav = [
 <style>
   header.site {
     background: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    /*
+      No hand-written -webkit-backdrop-filter duplicate: the production
+      CSS minifier was collapsing the pair and keeping only the
+      vendor-prefixed one, silently dropping the standard property
+      (confirmed via diffing the deployed CSS — dev and prod rendered
+      visibly different nav-bar opacity as a result). Unprefixed
+      backdrop-filter has solid support across current browsers.
+    */
     backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
     border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
