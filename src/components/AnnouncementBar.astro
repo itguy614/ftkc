@@ -42,10 +42,26 @@ const { message, linkText = "Read it →", linkHref = "#" } = Astro.props;
 
   @media (max-width: 560px) {
     .topbar .wrap {
-      padding: 12px 36px;
+      flex-wrap: nowrap;
+      padding: 10px 34px;
+      gap: 8px;
+    }
+    .topbar p {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar a {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      white-space: nowrap;
     }
     .topbar-close {
-      right: 10px;
+      right: 8px;
+      font-size: 1rem;
     }
   }
   .topbar p :global(strong) {
