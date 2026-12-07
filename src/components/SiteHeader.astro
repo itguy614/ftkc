@@ -68,11 +68,13 @@ const nav = [
     background: #f4f3ee;
     border-radius: 8px;
     padding: 12px 20px 10px;
-    box-shadow: var(--shadow);
+    box-shadow:
+      0 4px 10px -2px rgba(0, 0, 0, 0.25),
+      0 18px 36px -12px rgba(0, 0, 0, 0.4);
     display: inline-flex;
     align-items: center;
     align-self: center;
-    transition: padding 0.3s ease;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
   }
   .brand-mark img {
     height: 100px;
@@ -82,6 +84,7 @@ const nav = [
   }
   header.site.scrolled .brand-mark {
     padding: 6px 14px 5px;
+    box-shadow: var(--shadow);
   }
   header.site.scrolled .brand-mark img {
     height: 40px;
