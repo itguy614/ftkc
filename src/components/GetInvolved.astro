@@ -69,6 +69,8 @@ const tagColors = ["red", "leaf", "harvest"] as const;
     border-radius: 3px;
     padding: 30px 26px;
     box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
   }
   .tag {
     display: inline-block;
@@ -108,6 +110,8 @@ const tagColors = ["red", "leaf", "harvest"] as const;
     text-decoration: none;
     border-bottom: 2px solid var(--line);
     padding-bottom: 2px;
+    margin-top: auto;
+    align-self: flex-start;
   }
 
   @media (max-width: 900px) {
